@@ -120,11 +120,12 @@
   }
 
   /* ------------------------------------------------------------ 逐段播放 */
-  /* 提取朗讀文本：剔除內嵌的示範鈕、插槽、中文翻譯段等控制項，
-     避免按鈕圖示（如 ↗）或中文段殘留的英文字滲入朗讀內容。 */
+  /* 提取朗讀文本：剔除內嵌的示範入口（看示範 ↗）、中文翻譯段、控制項。
+     藍色示範插槽（.slot）現已載有具體示範資料（如 Mary、the eldest child），
+     必須保留其文字，否則朗讀會漏字（例如只剩「I am」）。 */
   function plainSayText(el) {
     var clone = el.cloneNode(true);
-    clone.querySelectorAll('.zh, .pill--demo, .slot, .qinfo__toggle, .say').forEach(function (n) { n.remove(); });
+    clone.querySelectorAll('.zh, .pill--demo, .qinfo__toggle, .say').forEach(function (n) { n.remove(); });
     return englishOnly((clone.textContent || '').replace(/\s+/g, ' ').trim());
   }
 

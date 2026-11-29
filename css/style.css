@@ -233,7 +233,10 @@ body.is-compact .compact__label { display: inline; }
    只剩浮動小導航（不佔版面高度）；狀態持久化。 */
 body.is-immersive .topbar,
 body.is-immersive .daybar,
-body.is-immersive .pager { display: none !important; }
+body.is-immersive .pager,
+body.is-immersive .sidebar { display: none !important; }
+body.is-immersive .app { grid-template-columns: 1fr; }
+body.is-immersive .main { grid-column: 1; }
 /* 課堂工具條在全屏時收成單一圓形浮鈕：仍可開計時／抽題／標重點，但不佔版面高度 */
 body.is-immersive .dock .dock__bar,
 body.is-immersive .dock .dock__panel { display: none !important; }
@@ -243,8 +246,9 @@ body.is-immersive .stage {
   padding: 8px clamp(12px, 2vw, 28px) 88px;
 }
 body.is-immersive .page__head { margin-bottom: 10px; padding-bottom: 8px; }
-@media (min-width: 1600px) {
-  body.is-immersive .stage { max-width: 1560px; margin: 0 auto; }
+/* 大屏全屏時限制行長，避免一行跨滿 2K／4K 螢幕而難讀 */
+@media (min-width: 1400px) {
+  body.is-immersive .stage { max-width: 1360px; margin: 0 auto; }
 }
 
 .mininav {

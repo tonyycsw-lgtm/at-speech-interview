@@ -212,13 +212,13 @@ window.PAGES = [
     { type: 'h2', en: '1. Could you introduce yourself?', zh: '你可以介紹一下自己嗎？' },
 
     { type: 'h3', text: 'Basic information and family 基本資料與家庭' },
-    { type: 'p', html: 'My name is [[b:Mary]]. I live with my parents. I am [[s:an only child / the eldest child|family]] [[s:I have two siblings 兄弟姐妹|family]]. I get along very well with my family.', a: 'P02_EN_01' },
+    { type: 'p', html: 'My name is [[b:Mary]]. I live with my parents. I am [[s:the eldest child|family]] and I have two siblings 兄弟姐妹. I get along very well with my family.', a: 'P02_EN_01' },
 
     { type: 'h3', text: 'School and academic strengths 學校與學業優勢' },
-    { type: 'p', html: 'I study at [[s:School Name|school]]. I like school very much. I particularly excel (擅長) in Chinese and English because I enjoy reading. I always work hard, I am proud to have achieved [[s:rank|rank]] in my class this year.', a: 'P02_EN_02' },
+    { type: 'p', html: 'I study at [[s:Tsuen Wan Government Primary School|school]]. I like school very much. I particularly excel (擅長) in Chinese and English because I enjoy reading. I always work hard, I am proud to have achieved [[s:third|rank]] in my class this year.', a: 'P02_EN_02' },
 
     { type: 'h3', text: 'Character strengths and weaknesses 性格優點與缺點' },
-    { type: 'p', html: 'I am a hardworking and determined (有決心) person. I am good at [[s:Maths / Music|subject]]. I am also aware of my weaknesses. For instance, I can be quite a perfectionist (完美主義者), I often insist on completing one task thoroughly before starting another. I am learning to manage my time better so I can do more things.', a: 'P02_EN_03' },
+    { type: 'p', html: 'I am a hardworking and determined (有決心) person. I am good at [[s:Maths|subject]]. I am also aware of my weaknesses. For instance, I can be quite a perfectionist (完美主義者), I often insist on completing one task thoroughly before starting another. I am learning to manage my time better so I can do more things.', a: 'P02_EN_03' },
 
     { type: 'callout', tone: 'tip', title: '以下是一些簡單的詞語，可以根據自己的性格來表達', html: '挑兩三個真正屬於你的詞，其餘留白。考官問「為什麼」，比問「是什麼」多。<br>點擊任何詞語，可看三句示範（分頁切換不同說法）。' },
 
@@ -257,7 +257,7 @@ window.PAGES = [
   blocks: [
     { type: 'h2', en: '1. Could you introduce yourself? (Continued)', zh: '自我介紹（續）· 示範答案' },
     { type: 'example', label: 'Example 示範', a: 'P03_EN_01', paragraphs: [
-      'Good morning. My name is [[s:Name|name]] and I study at [[s:School Name|school]]. I am the eldest child in my family, which has taught me to be responsible and caring from a young age.',
+      'Good morning. My name is [[s:Mary|name]] and I study at [[s:Tsuen Wan Government Primary School|school]]. I am the eldest child in my family, which has taught me to be responsible and caring from a young age.',
       'In school, I am a hard-working student who excels in Chinese and English. I was very proud to receive the Best Progress Award last year, as it showed that my effort really paid off.',
       'Outside the classroom, I am an active person. I enjoy singing in the school choir and playing basketball. These activities helped me win a Merit in the Speech Festival and taught me how to be a good team player.',
       'I also love giving back to society through social service, such as flag selling and visiting elderly homes. These experiences made me more compassionate. As a school prefect, I enjoy helping my teachers and peers every day.',
@@ -358,7 +358,7 @@ window.PAGES = [
     ]},
 
     { type: 'h3', text: 'Where do you live? / Weekend activities 居住與週末活動' },
-    { type: 'p', html: 'We live in… [[s:your district, e.g. Tsuen Wan|district]]' },
+    { type: 'p', html: 'We live in… [[s:Tsuen Wan|district]]' },
     { type: 'p', html: 'During weekends, we usually (go to the library / museums / go shopping / go hiking in the countryside / park) together. These outings are important to us because they help us stay healthy and relax after a busy week.', a: 'P05_EN_06' },
 
     { type: 'h3', text: 'Do you enjoy your family life? 你享受家庭生活嗎？' },
@@ -367,7 +367,7 @@ window.PAGES = [
     { type: 'h3', text: 'A family story 家庭故事' },
     { type: 'h4', text: 'The Illness Story 生病照顧的故事' },
     { type: 'p', html: 'Let me share a meaningful family story with you. When I was about 8 years old, I got quite sick with a high fever. I felt very weak and scared. My parents took wonderful care of me. They stayed by my side almost all the time, checking my temperature and giving me medicine. They even told me stories to make me feel better.', a: 'P05_EN_08' },
-    { type: 'p', html: 'After a few days, I got well again! To celebrate, my family and I went to [[s:the park / the beach / a nice restaurant|outing]] together. This experience made me truly feel my parents\' deep love for me, and it made me incredibly thankful to be born into this family. I learned that my family is always there for me, no matter what.', a: 'P05_EN_09' }
+    { type: 'p', html: 'After a few days, I got well again! To celebrate, my family and I went to [[s:the park|outing]] together. This experience made me truly feel my parents\' deep love for me, and it made me incredibly thankful to be born into this family. I learned that my family is always there for me, no matter what.', a: 'P05_EN_09' }
   ]
 },
 

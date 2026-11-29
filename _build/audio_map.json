@@ -1,16 +1,16 @@
 {
   "P02_EN_01": {
-    "text": "My name is Mary. I live with my parents. I am an only child / the eldest child I have two siblings. I get along very well with my family",
+    "text": "My name is Mary. I live with my parents. I am the eldest child and I have two siblings. I get along very well with my family",
     "type": "p",
     "page": "P02"
   },
   "P02_EN_02": {
-    "text": "I study at School Name. I like school very much. I particularly excel in Chinese and English because I enjoy reading. I always work hard, I am proud to have achieved rank in my class this year",
+    "text": "I study at Tsuen Wan Government Primary School. I like school very much. I particularly excel in Chinese and English because I enjoy reading. I always work hard, I am proud to have achieved third in my class this year",
     "type": "p",
     "page": "P02"
   },
   "P02_EN_03": {
-    "text": "I am a hardworking and determined person. I am good at Maths / Music. I am also aware of my weaknesses. For instance, I can be quite a perfectionist, I often insist on completing one task thoroughly before starting another. I am learning to manage my time better so I can do more things",
+    "text": "I am a hardworking and determined person. I am good at Maths. I am also aware of my weaknesses. For instance, I can be quite a perfectionist, I often insist on completing one task thoroughly before starting another. I am learning to manage my time better so I can do more things",
     "type": "p",
     "page": "P02"
   },
@@ -25,7 +25,7 @@
     "page": "P02"
   },
   "P03_EN_01": {
-    "text": "Good morning. My name is Name and I study at School Name. I am the eldest child in my family, which has taught me to be responsible and caring from a young age. In school, I am a hard-working student who excels in Chinese and English. I was very proud to receive the Best Progress Award last year, as it showed that my effort really paid off. Outside the classroom, I am an active person. I enjoy singing in the school choir and playing basketball. These activities helped me win a Merit in the Speech Festival and taught me how to be a good team player. I also love giving back to society through social service, such as flag selling and visiting elderly homes. These experiences made me more compassionate. As a school prefect, I enjoy helping my teachers and peers every day. Sometimes, I tend to focus too much on one thing because I want it to be perfect. However, I am learning to manage my time better and be more flexible. I truly hope to join your school family and learn from the teachers here. Thank you",
+    "text": "Good morning. My name is Mary and I study at Tsuen Wan Government Primary School. I am the eldest child in my family, which has taught me to be responsible and caring from a young age. In school, I am a hard-working student who excels in Chinese and English. I was very proud to receive the Best Progress Award last year, as it showed that my effort really paid off. Outside the classroom, I am an active person. I enjoy singing in the school choir and playing basketball. These activities helped me win a Merit in the Speech Festival and taught me how to be a good team player. I also love giving back to society through social service, such as flag selling and visiting elderly homes. These experiences made me more compassionate. As a school prefect, I enjoy helping my teachers and peers every day. Sometimes, I tend to focus too much on one thing because I want it to be perfect. However, I am learning to manage my time better and be more flexible. I truly hope to join your school family and learn from the teachers here. Thank you",
     "type": "example",
     "page": "P03"
   },
@@ -115,7 +115,7 @@
     "page": "P05"
   },
   "P05_EN_09": {
-    "text": "After a few days, I got well again! To celebrate, my family and I went to the park / the beach / a nice restaurant together. This experience made me truly feel my parents' deep love for me, and it made me incredibly thankful to be born into this family. I learned that my family is always there for me, no matter what",
+    "text": "After a few days, I got well again! To celebrate, my family and I went to the park together. This experience made me truly feel my parents' deep love for me, and it made me incredibly thankful to be born into this family. I learned that my family is always there for me, no matter what",
     "type": "p",
     "page": "P05"
   },

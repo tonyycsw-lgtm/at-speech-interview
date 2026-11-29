@@ -104,15 +104,15 @@ window.PAGES.push({
     { type: 'h3', text: '3. Invite Quiet Parties to Contribute（引導沉默的隊友）' },
     { type: 'callout', tone: 'tip', title: '什麼時候用？', html: '看到有組員（特別是坐在旁邊的）一直沒機會說話、或者很害羞，你主動點他／她的名字。這是展現 Teamwork（團隊精神）的超級加分關鍵！' },
     { type: 'ul', items: [
-      '\u0022We haven\u0027t heard from [[s:Name]] yet. [[s:Name]], do you think AI is good or bad for students?\u0022',
-      '\u0022[[s:Name]], what is your choice? Do you agree that AI can replace teachers?\u0022'
+      '\u0022We haven\u0027t heard from [[s:Mary]] yet. [[s:Mary]], do you think AI is good or bad for students?\u0022',
+      '\u0022[[s:Mary]], what is your choice? Do you agree that AI can replace teachers?\u0022'
     ]},
 
     { type: 'h3', text: '4. Expressing Agreement Constructively（有效表達認同）' },
     { type: 'callout', tone: 'tip', title: '什麼時候用？', html: '當你想同意某人時，不要只說 "I agree"。要先說同意，再幫他多加一個簡單的理由。' },
     { type: 'ul', items: [
-      '\u0022I totally agree with [[s:Name]]. AI is open 24 hours, so we can ask questions anytime. Also, it can help teachers do less paperwork, so teachers can spend more time with us.\u0022',
-      '\u0022I think [[s:Name]] is right. AI makes lessons more fun. For example, we can use AI to do cool science projects.\u0022 有趣科學實驗'
+      '\u0022I totally agree with [[s:Mary]]. AI is open 24 hours, so we can ask questions anytime. Also, it can help teachers do less paperwork, so teachers can spend more time with us.\u0022',
+      '\u0022I think [[s:Mary]] is right. AI makes lessons more fun. For example, we can use AI to do cool science projects.\u0022 有趣科學實驗'
     ]},
 
     { type: 'h3', text: '5. Expressing Disagreement Tactfully and Politely（有禮貌地表達反對）' },
@@ -127,7 +127,7 @@ window.PAGES.push({
   en: 'Group Discussion (Continued)', zh: '小組討論（續）', kicker: 'Chapter 4 · P.14',
   blocks: [
     { type: 'steps', items: [
-      { tag: 'Pattern 1', html: '<strong>The \u0027Acknowledge &amp; Pivot\u0027 Method（肯定並轉折）</strong>\u0022That is a very good point, [[s:Name]]. However, I think a bit differently. I don\u0027t think AI marking is perfect, because AI does not understand children\u0027s creative ideas. So, we still need human teachers.\u0022' },
+      { tag: 'Pattern 1', html: '<strong>The \u0027Acknowledge &amp; Pivot\u0027 Method（肯定並轉折）</strong>\u0022That is a very good point, [[s:Mary]]. However, I think a bit differently. I don\u0027t think AI marking is perfect, because AI does not understand children\u0027s creative ideas. So, we still need human teachers.\u0022' },
       { tag: 'Pattern 2', html: '<strong>The \u0027Alternative Angle\u0027 Method（提供另一角度）</strong>\u0022You are right that AI can give answers very quickly. But if we look at it another way, students might become lazy and stop thinking by themselves.\u0022' }
     ]},
 
@@ -141,15 +141,15 @@ window.PAGES.push({
     { type: 'h3', text: '7. What to Say When You Are Stuck（沒靈感、不知道說什麼時的應對）' },
     { type: 'callout', tone: 'tip', title: '什麼時候用？', html: '輪到你發言，但你腦袋一片空白。千萬不要安靜！用這幾句來「借別人的話」或者「換個簡單的角度」來過關。' },
     { type: 'ul', items: [
-      '<strong>Option 1: Build on someone else\u0027s idea（同意別人、借力使力）</strong>\u0022I am not sure about the technology of AI yet. However, I agree with what [[s:Name]] said just now about cheating 抄襲作弊. It is a big problem that schools need to worry about.\u0022',
+      '<strong>Option 1: Build on someone else\u0027s idea（同意別人、借力使力）</strong>\u0022I am not sure about the technology of AI yet. However, I agree with what [[s:Mary]] said just now about cheating 抄襲作弊. It is a big problem that schools need to worry about.\u0022',
       '<strong>Option 2: Reframe the question / Change the angle（切換生活化的角度）</strong>\u0022AI is a bit difficult to talk about. But maybe we can think about the cost. Buying AI software is expensive, and not every student can afford it.\u0022'
     ]},
 
     { type: 'h3', text: '8. Clarifying Someone Else\u0027s Point（確認與澄清）' },
     { type: 'callout', tone: 'tip', title: '什麼時候用？', html: '隊友英文太差、講得不清楚，或者你真的沒聽懂。主動發問代表你有 Active Listening（專心聆聽），也是加分點。' },
     { type: 'ul', items: [
-      '<strong>If you didn\u0027t hear properly（沒聽清楚時）</strong>：\u0022Excuse me 不好意思, [[s:Name]], I didn\u0027t hear your last sentence clearly. Could you say that again, please?\u0022',
-      '<strong>If you don\u0027t understand their logic（不明白其邏輯時）</strong>：\u0022I know you don\u0027t like AI, [[s:Name]]. But I don\u0027t really understand why you think AI makes students less creative. Can you explain a bit more?\u0022'
+      '<strong>If you didn\u0027t hear properly（沒聽清楚時）</strong>：\u0022Excuse me 不好意思, [[s:Mary]], I didn\u0027t hear your last sentence clearly. Could you say that again, please?\u0022',
+      '<strong>If you don\u0027t understand their logic（不明白其邏輯時）</strong>：\u0022I know you don\u0027t like AI, [[s:Mary]]. But I don\u0027t really understand why you think AI makes students less creative. Can you explain a bit more?\u0022'
     ]}
   ]
 });
@@ -162,7 +162,7 @@ window.PAGES.push({
     { type: 'h3', text: '9. Persuading the Group to Reach a Consensus（說服團隊達成共識）' },
     { type: 'callout', tone: 'tip', title: '什麼時候用？', html: '討論快結束了，但大家還在爭持不下，你提出一個「中間方案」來圓結大家。' },
     { type: 'ul', items: [
-      '<strong>Suggesting a middle ground（提出折衷方案）</strong>：\u0022Since we have two strong ideas—[[s:Name A]] says AI is fast, and [[s:Name B]] says we need human teachers—why don\u0027t we meet in the middle? Let\u0027s agree that we use AI to help teachers, but not replace them. Is that okay with everyone?\u0022',
+      '<strong>Suggesting a middle ground（提出折衷方案）</strong>：\u0022Since we have two strong ideas—[[s:Mary]] says AI is fast, and [[s:Peter]] says we need human teachers—why don\u0027t we meet in the middle? Let\u0027s agree that we use AI to help teachers, but not replace them. Is that okay with everyone?\u0022',
       '<strong>Using the majority rule（引導少數服從多數）</strong>：\u0022It looks like most of us think AI is good for schools. For our final conclusion, can the rest of the group accept this idea?\u0022'
     ]},
 
@@ -180,10 +180,10 @@ window.PAGES.push({
     { type: 'h2', en: 'Part 2: Four Scenarios — Useful Simple Phrases', zh: '四大情境 — 萬用簡單句型' },
     { type: 'h3', text: 'Scenario 1: When you AGREE（情境一：當你「同意」別人時）' },
     { type: 'pills', label: 'Simple Statements 簡單表達', items: [
-      'I agree with [[s:Name]]. I also think AI is very useful.（我同意某人，我也覺得 AI 很有用。）',
-      'That is a very good point, [[s:Name]].（某人，這是一個很好的亮點。）'
+      'I agree with [[s:Mary]]. I also think AI is very useful.（我同意某人，我也覺得 AI 很有用。）',
+      'That is a very good point, [[s:Mary]].（某人，這是一個很好的亮點。）'
     ]},
-    { type: 'p', html: '<strong>Simple Question to Ask（簡單發問）：</strong>[[s:Name]] says AI saves time. Do you all agree?' }
+    { type: 'p', html: '<strong>Simple Question to Ask（簡單發問）：</strong>[[s:Mary]] says AI saves time. Do you all agree?' }
   ]
 });
 
@@ -194,7 +194,7 @@ window.PAGES.push({
   blocks: [
     { type: 'h3', text: 'Scenario 2: When you DISAGREE（情境二：當你「不同意」別人時）' },
     { type: 'ul', items: [
-      '\u0022I understand your point, [[s:Name]], but I think AI might make students lazy.\u0022（我懂你的意思，但我認為 AI 可能會讓學生變懶。）',
+      '\u0022I understand your point, [[s:Mary]], but I think AI might make students lazy.\u0022（我懂你的意思，但我認為 AI 可能會讓學生變懶。）',
       '\u0022That is interesting, however, I have a different idea.\u0022（那很有趣，然而我有不同的想法。）'
     ]},
     { type: 'p', html: '<strong>Simple Question to Ask（簡單發問）：</strong>\u0022You said AI is perfect, but don\u0027t you think it has some risks?\u0022（你說 AI 很完美，但你不覺得它有一些風險嗎？）' },
@@ -211,7 +211,7 @@ window.PAGES.push({
       '\u0022I don\u0027t have many ideas right now, but I really like John\u0027s opinion.\u0022（我現在沒有太多想法，但我很喜歡約翰的意見。）',
       '\u0022This topic is quite difficult for me, so I want to listen to others first.\u0022（這個題目對我來說有點難，所以我想先聽聽大家的想法。）'
     ]},
-    { type: 'p', html: '<strong>Simple Question to Ask（簡單發問／向他人求助、交棒）：</strong>\u0022[[s:Name]], you are very good at this topic. Can you share your ideas first?\u0022（姓名，你很擅長這個話題。你可以先分享你的想法嗎？）<br>\u0022We haven\u0027t heard from [[s:Peter]] yet. Peter, what is your view?\u0022（我們還沒聽到彼得的發言。彼得，你的看法是什麼？）' },
+    { type: 'p', html: '<strong>Simple Question to Ask（簡單發問／向他人求助、交棒）：</strong>\u0022[[s:Mary]], you are very good at this topic. Can you share your ideas first?\u0022（姓名，你很擅長這個話題。你可以先分享你的想法嗎？）<br>\u0022We haven\u0027t heard from [[s:Peter]] yet. Peter, what is your view?\u0022（我們還沒聽到彼得的發言。彼得，你的看法是什麼？）' },
 
     { type: 'callout', tone: 'info', title: '小結', html: '九個原則不必全用。開場（原則 1）→ 回應（原則 4／5）→ 交棒（原則 3）→ 收尾（原則 2 或 9），四步已足夠應付絕大多數小組討論。' }
   ]

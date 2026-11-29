@@ -562,12 +562,13 @@ body.is-immersive .page__head { margin-bottom: 10px; padding-bottom: 8px; }
   transition: var(--transition);
 }
 .blank:hover { background: var(--c-primary-soft); }
+/* 預填示範答案：淡藍底＋深藍字，與遮蓋狀態（虛線空格）區分 */
 .blank.is-revealed {
-  background: var(--c-green);
-  border-bottom-color: var(--c-green-ink);
-  color: var(--c-green-ink);
-  cursor: default;
+  background: #EFF6FF;
+  border-bottom-color: var(--c-primary);
+  color: #1D4ED8;
 }
+.blank.is-revealed:hover { background: #DBEAFE; }
 .slot {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 2px 10px; margin: 0 2px;
@@ -777,8 +778,8 @@ body.is-immersive .page__head { margin-bottom: 10px; padding-bottom: 8px; }
 /* 語音按鈕 */
 .audio {
   position: relative;
-  display: inline-flex; align-items: center; gap: 10px;
-  min-height: 48px; padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; min-width: 48px; padding: 0 10px;
   background: var(--c-primary-soft);
   border: 1px solid #BFDBFE;
   border-radius: 99px;
@@ -952,8 +953,8 @@ body.is-printing .mininav { display: none !important; }
 
 /* ---------------------------------------------------------------- 逐段播放 */
 .say {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 38px; padding: 0 13px; margin-left: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0;
+  width: 38px; height: 38px; padding: 0; margin-left: 10px;
   border: 1px solid #DBEAFE; border-radius: 999px;
   background: #F1F5F9; color: var(--c-primary);
   font-family: inherit; font-size: 13px; font-weight: 700;
@@ -963,8 +964,7 @@ body.is-printing .mininav { display: none !important; }
 .say:hover { background: #E0EAFF; border-color: #BFDBFE; }
 .say .audio__icon { width: 17px; height: 17px; }
 .say.is-playing { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
-.say .audio__label { line-height: 1; }
-.say--title { height: 30px; padding: 0 9px; margin-left: 12px; }
+.say--title { width: 30px; height: 30px; margin-left: 12px; }
 .say--title .audio__icon { width: 15px; height: 15px; }
 .pill--q { margin-left: 10px; font-size: 13px; padding: 5px 12px; vertical-align: middle; }
 

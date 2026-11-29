@@ -229,8 +229,13 @@ var AudioEngine = (function () {
     if (!button) return;
     button.classList.toggle('is-playing', !!playing);
     button.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    /* 播放鈕只顯示圖標：狀態改寫進 title／aria-label，不再有文字標籤 */
+    var idle = button.getAttribute('data-idle-label') || '播放';
+    var hint = playing ? '暫停' : idle;
+    button.title = hint;
+    button.setAttribute('aria-label', hint);
     var label = button.querySelector('.audio__label');
-    if (label) label.textContent = playing ? '暫停' : (button.getAttribute('data-idle-label') || '播放');
+    if (label) label.textContent = hint;
     var tag = button.querySelector('.audio__tag');
     if (tag) tag.style.display = (playing && isTTS) ? '' : 'none';
     var iconUse = button.querySelector('.audio__icon use');

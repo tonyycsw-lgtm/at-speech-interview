@@ -76,12 +76,13 @@
     return s;
   }
 
-  /* 填空 [[b:答案]] 與插槽 [[s:示範資料|示範key]] */
+  /* 填空 [[b:答案]] 與插槽 [[s:示範資料|示範key]]
+     填空一律預先填好示範答案（如 My name is Mary），點擊可切換顯示／隱藏，方便示範與遮答案練習。 */
   function rich(html) {
     return String(html || '')
       .replace(/\[\[b:([^\]]*)\]\]/g, function (_, ans) {
-        return '<button type="button" class="blank" data-answer="' + esc(ans) + '" ' +
-          'aria-label="點擊顯示示範答案">______</button>';
+        return '<button type="button" class="blank is-revealed" data-answer="' + esc(ans) + '" ' +
+          'aria-label="示範答案：' + esc(ans) + '（點擊隱藏）">' + esc(ans) + '</button>';
       })
       .replace(/\[\[s:([^\]|]*)(?:\|([^\]]*))?\]\]/g, function (_, hint, key) {
         var demo = key ? ' slot--demo" aria-haspopup="dialog" data-key="' + esc(key) : '';
@@ -110,9 +111,8 @@
     SPEAK_LANG[key] = 'en';
     return '<div class="speak-row' + (cls ? ' ' + cls : '') + '">' +
       '<button type="button" class="audio" data-audio="' + esc(key) + '" aria-pressed="false" ' +
-      'aria-label="播放本段語音">' +
+      'aria-label="播放本段語音" title="播放本段語音">' +
       icon('i-play', 'audio__icon') +
-      '<span class="audio__label">播放</span>' +
       '<span class="audio__tag" style="display:none">TTS</span>' +
       '<span class="audio__bar"><span class="audio__fill"></span></span>' +
       '</button>' +
@@ -144,8 +144,8 @@
         var blockBtn = $('.audio', host);
         if (blockBtn && !blockBtn.getAttribute('data-idle-label')) {
           blockBtn.setAttribute('data-idle-label', '全段');
-          var bl = $('.audio__label', blockBtn);
-          if (bl) bl.textContent = '全段';
+          blockBtn.title = '播放全段';
+          blockBtn.setAttribute('aria-label', '播放全段語音');
         }
       }
       var text = plainSayText(el);
@@ -157,7 +157,8 @@
       btn.setAttribute('data-say', text);
       btn.setAttribute('aria-pressed', 'false');
       btn.setAttribute('aria-label', '播放這句英文');
-      btn.innerHTML = icon('i-play', 'audio__icon') + '<span class="audio__label">播放</span>';
+      btn.title = '播放這句英文';
+      btn.innerHTML = icon('i-play', 'audio__icon');
       el.appendChild(btn);
     });
   }
@@ -250,9 +251,8 @@
         '<div class="modal__tabs" role="tablist" aria-label="示範版本"></div>' +
         '<div class="modal__body" role="tabpanel" tabindex="-1" aria-live="polite"></div>' +
         '<div class="modal__foot">' +
-          '<button type="button" class="audio modal__say" data-demo-say data-idle-label="播放這句" aria-pressed="false" aria-label="播放示範句子">' +
+          '<button type="button" class="audio modal__say" data-demo-say data-idle-label="播放這句" aria-pressed="false" aria-label="播放示範句子" title="播放示範句子">' +
             icon('i-play', 'audio__icon') +
-            '<span class="audio__label">播放這句</span>' +
             '<span class="audio__tag" style="display:none">TTS</span>' +
             '<span class="audio__bar"><span class="audio__fill"></span></span>' +
           '</button>' +
@@ -357,7 +357,7 @@
     var en = enOnly(text);
     if ((en.match(/[A-Za-z]/g) || []).length < 6) return '';
     return '<button type="button" class="say say--title" data-say="' + esc(en) + '" ' +
-      'aria-pressed="false" aria-label="播放標題英文">' + icon('i-play', 'audio__icon') + '</button>';
+      'aria-pressed="false" aria-label="播放標題英文" title="播放標題英文">' + icon('i-play', 'audio__icon') + '</button>';
   }
 
   /* 題目示範：Q_DEMO 有對應答案才顯示「看示範」 */
@@ -965,13 +965,19 @@
   }
 
   /* ------------------------------------------------------------ 互動功能 */
+  /* 填空：預設已顯示示範答案；點擊切換「顯示 ↔ 遮蓋」，方便老師遮答案提問 */
   function revealBlank(btn) {
-    if (btn.classList.contains('is-revealed')) return;
-    var ans = btn.getAttribute('data-answer');
-    btn.textContent = ans;
-    btn.classList.add('is-revealed');
-    btn.setAttribute('aria-label', '答案：' + ans);
-    var key = btn.closest('.card') && btn.closest('.card').getAttribute('data-audio-key');
+    var ans = btn.getAttribute('data-answer') || '';
+    var shown = btn.classList.contains('is-revealed');
+    if (shown) {
+      btn.textContent = '______';
+      btn.classList.remove('is-revealed');
+      btn.setAttribute('aria-label', '點擊顯示示範答案');
+    } else {
+      btn.textContent = ans;
+      btn.classList.add('is-revealed');
+      btn.setAttribute('aria-label', '示範答案：' + ans + '（點擊隱藏）');
+    }
     AudioEngine.ding();
   }
 
@@ -1066,7 +1072,6 @@
       '<button type="button" class="dock__chip" data-dock-timer>' + icon('i-play', 'dock__ico') +
       '<span>計時</span><span class="dock__mini" data-dock-mini hidden></span></button>' +
       '<button type="button" class="dock__chip" data-dock-draw>' + icon('i-dice', 'dock__ico') + '抽題</button>' +
-      '<button type="button" class="dock__chip" data-dock-mark>標重點</button>' +
       '<button type="button" class="dock__chip dock__collapse" data-dock-collapse aria-label="收起課堂工具">' + icon('i-chevron-down', 'dock__ico') + '</button>' +
       '</div>' +
       '<button type="button" class="dock__fab" data-dock-fab aria-label="展開課堂工具">' + icon('i-clock', 'dock__ico') + '</button>';

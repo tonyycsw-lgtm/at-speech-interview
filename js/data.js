@@ -280,7 +280,7 @@ window.PAGES = [
     { type: 'p', html: "I am also very impressed by your school's modern facilities. Especially the extensive library, the Auditorium 大演奏廳, the Indoor Swimming Pool, and the Drama and Dance Studio. I believe these will make my learning much more interesting.", a: 'P03_EN_05' },
 
     { type: 'h3', text: 'History / culture that attracts you 吸引你的歷史與文化' },
-    { type: 'p', html: "Your school's illustrious history 輝煌的歷史, dating back to 19XX, and your time-honoured motto 歷史悠久校訓, 「[[b:校訓示範：To Serve and to Lead]]」, deeply inspire me. It is evident that the school has cultivated a distinguished culture 卓越的文化 where students are not only bright and articulate 口齒伶俐 but also hardworking and persistent 勤奮且堅持不懈.", a: 'P03_EN_06' },
+    { type: 'p', html: "Your school's illustrious history 輝煌的歷史, dating back to 19XX, and your time-honoured motto 歷史悠久校訓, 「[[b:To Serve and to Lead]]」, deeply inspire me. It is evident that the school has cultivated a distinguished culture 卓越的文化 where students are not only bright and articulate 口齒伶俐 but also hardworking and persistent 勤奮且堅持不懈.", a: 'P03_EN_06' },
 
     { type: 'h3', text: 'Personal academic performances / sports achievements / awards / characteristics 個人學業、體育、獎項與特質' },
     { type: 'p', html: '以下是一些簡單的詞語，可以根據自己的情況來用：' },

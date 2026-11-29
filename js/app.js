@@ -23,6 +23,9 @@
   var DAY_KEY = 'atspeech.day.v1';
   var MARK_KEY = 'atspeech.mark.v1';
   var COMPACT_KEY = 'atspeech.compact.v1';
+  var IMM_KEY = 'atspeech.immersive.v1';
+  /* 全局禁用鍵盤：課堂觸屏使用，避免誤按實體鍵盤觸發翻頁／播放或彈出軟鍵盤 */
+  var KEYS_OFF = true;
   var timerHandle = null;
   var activeDay = null;
   var dockTimer = null, dockLeft = 0, dockTotal = 0, dockRunning = false;
@@ -727,11 +730,11 @@
       '<button type="button" class="btn btn--primary btn--lg" data-timer-start>' + icon('i-play') + '開始</button>' +
       '<button type="button" class="btn btn--ghost" data-timer-reset>重設</button>' +
       '<label class="btn btn--ghost" style="cursor:default">時限' +
-      '<select data-timer-set style="margin-left:8px;font:inherit;background:transparent;border:0;font-weight:700">' +
+      '<select data-timer-set inputmode="none" style="margin-left:8px;font:inherit;background:transparent;border:0;font-weight:700">' +
       '<option value="30">30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option>' +
       '</select></label>' +
       '</div>' +
-      '<p class="timer__note">快捷鍵：Space 播放／暫停語音，← → 切換頁面。</p>' +
+      '<p class="timer__note">觸屏左右滑動可翻頁；鍵盤已全局停用。</p>' +
       '</div>';
   };
 
@@ -912,6 +915,7 @@
     $('#crumbTitle').textContent = p.zh || p.en;
     $('#pageBadge').textContent = 'P.' + p.num;
     $('#progressPage').textContent = 'P.' + p.num;
+    if ($('#miniPage')) $('#miniPage').textContent = 'P.' + p.num;
     $('#progressFill').style.width = ((idx + 1) / PAGES.length * 100).toFixed(1) + '%';
 
     $$('.pager__dot').forEach(function (d, i) {
@@ -1280,6 +1284,14 @@
     document.addEventListener('click', function (e) {
       var t = e.target;
 
+      /* 沉浸模式下點任何地方，浮動小導航短暫變亮，方便看清頁碼 */
+      if (document.body.classList.contains('is-immersive') && $('#miniNav')) {
+        var mn = $('#miniNav');
+        mn.classList.add('is-awake');
+        clearTimeout(mn._wakeT);
+        mn._wakeT = setTimeout(function () { mn.classList.remove('is-awake'); }, 2500);
+      }
+
       if (t.id === 'drawModal') { closeDraw(); return; }
 
       if (marking) {
@@ -1359,6 +1371,8 @@
         return;
       }
       if (t.closest('[data-dock-fab]')) {
+        /* 全屏模式下工具條只剩圓形浮鈕，點它會退出全屏並展開工具條 */
+        if (document.body.classList.contains('is-immersive')) applyImmersive(false);
         var dw2 = $('#dock');
         if (dw2) dw2.classList.remove('is-collapsed');
         return;
@@ -1453,6 +1467,21 @@
         return;
       }
 
+      /* 全屏沉浸模式：隱藏上下控制面板，只留浮動小導航 */
+      if (t.closest('[data-immersive]')) {
+        applyImmersive(!document.body.classList.contains('is-immersive'));
+        return;
+      }
+      if (t.closest('[data-immersive-exit]')) {
+        applyImmersive(false);
+        return;
+      }
+      if (t.closest('[data-mini-menu]')) {
+        applyImmersive(false);
+        openSidebar();
+        return;
+      }
+
       /* 承諾清單 */
       var pl2 = t.closest('[data-pledge]');
       if (pl2) {
@@ -1529,6 +1558,13 @@
 
     /* 鍵盤 */
     document.addEventListener('keydown', function (e) {
+      /* 全局禁用鍵盤：只放行 Ctrl／Alt／Meta 組合（瀏覽器自身快捷鍵），
+         其餘按鍵一律吞掉，避免課堂誤觸翻頁、播放或移動焦點。 */
+      if (KEYS_OFF) {
+        if (e.ctrlKey || e.metaKey || e.altKey || /^F\d{1,2}$/.test(e.key || '')) return;
+        e.preventDefault();
+        return;
+      }
       var tag = (e.target.tagName || '').toLowerCase();
       var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
 
@@ -1590,6 +1626,15 @@
           focusPledge.setAttribute('aria-checked', done ? 'true' : 'false');
           savePledge();
         }
+      }
+    });
+
+    /* 軟鍵盤防護：全局禁用模式下，文字輸入框一聚焦即失焦，避免平板彈出鍵盤遮住內容 */
+    document.addEventListener('focusin', function (e) {
+      if (!KEYS_OFF) return;
+      var el = e.target;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) {
+        setTimeout(function () { if (el.blur) el.blur(); }, 0);
       }
     });
 
@@ -1655,6 +1700,27 @@
     try { localStorage.setItem(COMPACT_KEY, on ? '1' : '0'); } catch (e) { /* 忽略 */ }
   }
 
+  /* 全屏沉浸模式：頂欄、日程條、底部翻頁欄、課堂工具條全部隱藏，
+     只留浮動小導航；狀態持久化，重開仍在全屏。 */
+  function applyImmersive(on) {
+    document.body.classList.toggle('is-immersive', on);
+    var mini = $('#miniNav');
+    if (mini) mini.hidden = !on;
+    if (on) {
+      var dp = $('[data-dock-panel]'); if (dp) dp.hidden = true;
+      var dw = $('#dock'); if (dw) dw.classList.add('is-collapsed');
+    }
+    var btn = $('#immersiveBtn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var lab = btn.querySelector('.immersive__label');
+      if (lab) lab.textContent = on ? '退出全屏' : '全屏';
+      var use = btn.querySelector('use');
+      if (use) use.setAttribute('href', on ? '#i-collapse' : '#i-expand');
+    }
+    try { localStorage.setItem(IMM_KEY, on ? '1' : '0'); } catch (e) { /* 忽略 */ }
+  }
+
   /* 列印／導出 PDF（開發聖經 5.2） */
   function exportPDF() {
     if (demoOpen()) closeDemo();
@@ -1679,12 +1745,19 @@
 
     var saved = '';
     var savedDay = '';
-    var savedCompact = '';
+    var savedCompact = null;
+    var savedImm = '';
     try { saved = localStorage.getItem(STORE_KEY) || ''; } catch (e) { saved = ''; }
     try { savedDay = localStorage.getItem(DAY_KEY) || ''; } catch (e) { savedDay = ''; }
-    try { savedCompact = localStorage.getItem(COMPACT_KEY) || ''; } catch (e) { savedCompact = ''; }
+    try { savedCompact = localStorage.getItem(COMPACT_KEY); } catch (e) { savedCompact = null; }
+    try { savedImm = localStorage.getItem(IMM_KEY) || ''; } catch (e) { savedImm = ''; }
     activeDay = dayById(savedDay) ? savedDay : null;
+    /* 首次在平板／窄屏開啟（寬度 ≤1180px）預設就收起面板，避免一進去只剩窄窄一條內容區 */
+    if (savedCompact === null || savedCompact === '') {
+      savedCompact = (window.matchMedia && window.matchMedia('(max-width: 1180px)').matches) ? '1' : '0';
+    }
     applyCompact(savedCompact === '1');
+    applyImmersive(savedImm === '1');
 
     var hashId = location.hash.replace('#', '');
     var startId = (hashId && PAGES.some(function (p) { return p.id === hashId; })) ? hashId : saved;

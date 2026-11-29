@@ -25,6 +25,8 @@
   <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M20 15h-5v5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
 <div class="app">
@@ -53,7 +55,7 @@
     <nav class="nav" id="nav" aria-label="章節目錄"></nav>
 
     <div class="sidebar__note">
-      <span>← → 翻頁　Space 播放／暫停</span>
+      <span>觸屏左右滑動翻頁</span>
       <span>AT Speech Learning Institute · ES-V202610</span>
     </div>
   </aside>
@@ -73,6 +75,11 @@
       </div>
       <div class="topbar__actions">
         <span class="page__badge" id="pageBadge" aria-live="polite">P.00</span>
+        <button type="button" class="btn btn--ghost btn--sm" id="immersiveBtn" data-immersive
+                aria-pressed="false" aria-label="全屏顯示內容（隱藏上下控制面板）">
+          <svg class="btn__icon" aria-hidden="true"><use href="#i-expand"></use></svg>
+          <span class="immersive__label">全屏</span>
+        </button>
         <button type="button" class="btn btn--ghost btn--sm" id="compactBtn" data-compact
                 aria-pressed="false" aria-label="收起功能面板">
           <svg class="btn__icon" aria-hidden="true"><use href="#i-chevron-up"></use></svg>
@@ -103,6 +110,23 @@
       <button type="button" class="btn btn--primary pager__btn" data-next aria-label="下一頁">
         下一頁
         <svg class="btn__icon" aria-hidden="true"><use href="#i-right"></use></svg>
+      </button>
+    </div>
+
+    <!-- 沉浸模式浮動導航：不佔版面高度，僅懸浮於底部中央 -->
+    <div class="mininav" id="miniNav" hidden aria-label="沉浸模式翻頁">
+      <button type="button" class="mininav__btn" data-mini-menu aria-label="開啟目錄（會退出全屏）">
+        <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+      <button type="button" class="mininav__btn" data-prev aria-label="上一頁">
+        <svg aria-hidden="true"><use href="#i-left"></use></svg>
+      </button>
+      <span class="mininav__page" id="miniPage" aria-live="polite">P.00</span>
+      <button type="button" class="mininav__btn" data-next aria-label="下一頁">
+        <svg aria-hidden="true"><use href="#i-right"></use></svg>
+      </button>
+      <button type="button" class="mininav__btn mininav__exit" data-immersive-exit aria-label="退出全屏，顯示控制面板">
+        <svg aria-hidden="true"><use href="#i-collapse"></use></svg>
       </button>
     </div>
   </div>

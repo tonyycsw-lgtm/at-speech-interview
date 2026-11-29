@@ -213,17 +213,66 @@ em { font-style: normal; color: var(--c-muted); }
 /* ---------------------------------------------------------------- 面板收起模式（平板／觸屏）
    body.is-compact：頂欄壓窄、日程條收起、底部分頁欄壓窄，騰出中間內容高度。 */
 body.is-compact .topbar { padding: 6px clamp(16px, 3vw, 32px); gap: 8px; }
+body.is-compact .topbar .btn { min-height: 38px; }
 body.is-compact .topbar__crumb { display: none; }
 body.is-compact .daybar { display: none; }
-body.is-compact .pager { padding: 8px clamp(16px, 3vw, 32px); gap: 10px; }
+body.is-compact .pager { padding: 6px clamp(16px, 3vw, 32px); gap: 10px; }
+body.is-compact .pager .btn { min-height: 42px; }
 body.is-compact .pager__mid { display: none; }
 body.is-compact .pager__btn { min-width: 96px; }
-body.is-compact .stage { padding-bottom: 72px; }
+body.is-compact .stage { padding-top: 14px; padding-bottom: 84px; }
 body.is-compact .compact__label { display: inline; }
 @media (max-width: 720px) {
   .compact__label { display: none; }
+  .immersive__label { display: none; }
   body.is-compact .compact__label { display: none; }
 }
+
+/* ---------------------------------------------------------------- 全屏沉浸模式（內容最大化）
+   body.is-immersive：頂欄、日程條、底部分頁欄、課堂工具條全部隱藏，
+   只剩浮動小導航（不佔版面高度）；狀態持久化。 */
+body.is-immersive .topbar,
+body.is-immersive .daybar,
+body.is-immersive .pager { display: none !important; }
+/* 課堂工具條在全屏時收成單一圓形浮鈕：仍可開計時／抽題／標重點，但不佔版面高度 */
+body.is-immersive .dock .dock__bar,
+body.is-immersive .dock .dock__panel { display: none !important; }
+body.is-immersive .dock .dock__fab { display: inline-flex; }
+body.is-immersive .stage {
+  max-width: none;
+  padding: 8px clamp(12px, 2vw, 28px) 88px;
+}
+body.is-immersive .page__head { margin-bottom: 10px; padding-bottom: 8px; }
+@media (min-width: 1600px) {
+  body.is-immersive .stage { max-width: 1560px; margin: 0 auto; }
+}
+
+.mininav {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  display: flex; align-items: center; gap: 3px;
+  padding: 4px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  opacity: 0.8; transition: opacity .18s ease;
+}
+.mininav[hidden] { display: none; }
+.mininav:hover, .mininav:focus-within, .mininav.is-awake { opacity: 1; }
+.mininav__btn {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border: 0; border-radius: 999px; background: transparent; color: #334155; cursor: pointer;
+}
+.mininav__btn:hover { background: rgba(37, 99, 235, 0.10); }
+.mininav__btn svg { width: 22px; height: 22px; }
+.mininav__page {
+  min-width: 58px; text-align: center;
+  font-weight: 800; font-size: 13.5px; color: #0F172A;
+  font-variant-numeric: tabular-nums;
+}
+.mininav__exit { color: #64748B; box-shadow: inset 0 0 0 1px var(--c-line); }
 
 /* ---------------------------------------------------------------- 頁面 */
 .page { display: none; animation: fadeIn .25s ease both; }
@@ -894,7 +943,8 @@ body.is-compact .compact__label { display: inline; }
 body.is-printing .page { display: block !important; }
 body.is-printing .topbar,
 body.is-printing .pager,
-body.is-printing .sidebar { display: none !important; }
+body.is-printing .sidebar,
+body.is-printing .mininav { display: none !important; }
 
 /* ---------------------------------------------------------------- 逐段播放 */
 .say {
@@ -1030,7 +1080,7 @@ body.is-modal-open { overflow: hidden; }
 
   .sidebar, .topbar, .daybar, .pager, .audio, .audio__bar, .speak-row, .say, .modal,
   .draw__actions, .timer__actions, .quiz__row .audio, .btn, .scrim, .toast,
-  .footer-note, .skip-link, .pager__dots, .dock { display: none !important; }
+  .footer-note, .skip-link, .pager__dots, .dock, .mininav, .mininav button { display: none !important; }
 
   html, body { background: #fff !important; font-size: 9.5pt; }
   body { line-height: 1.45 !important; }

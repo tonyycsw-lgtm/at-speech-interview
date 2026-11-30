@@ -288,6 +288,14 @@
     var d = demoData.demos[i];
     body.innerHTML = '<p class="modal__text">' + d.html + '</p>' +
       (d.zh ? '<p class="zh modal__zh">' + esc(d.zh) + '</p>' : '');
+    /* 純中文示範（如 P.26）沒有英文可讀 → 隱藏播放鈕，避免誤按 */
+    var say = $('.modal__say', demoEl);
+    var latin = (stripHtml(d.html || '').match(/[A-Za-z]/g) || []).length;
+    if (say) {
+      var hide = latin < 8;
+      say.hidden = hide;
+      say.style.display = hide ? 'none' : '';
+    }
     body.classList.remove('is-in');
     void body.offsetWidth;
     body.classList.add('is-in');
@@ -531,12 +539,21 @@
   R.ol = function (b) {
     var start = b.start ? ' start="' + b.start + '"' : '';
     var items = b.items.map(function (it, i) {
-      return '<li>' + rich(it) + qBtn(it) +
+      var isObj = it && typeof it === 'object';
+      var text = isObj ? (it.text || '') : it;
+      var demo = (isObj && it.demo) ? demoPill(it.demo) : qBtn(text);
+      return '<li>' + rich(text) + demo +
         (b.zhItems && b.zhItems[i] ? '<p class="zh zh--li">' + rich(b.zhItems[i]) + '</p>' : '') +
-        qaBlock(it) + '</li>';
+        qaBlock(text) + '</li>';
     }).join('');
     return '<div class="card"><div class="card__body"><ol class="list list--ol"' + start + '>' + items + '</ol></div></div>';
   };
+
+  /* 指定示範鍵的「看示範」膠囊（中文題用，因中文無法換成英文 slug） */
+  function demoPill(key) {
+    return ' <button type="button" class="pill pill--demo pill--q" data-key="' + esc(key) + '" ' +
+      'aria-haspopup="dialog" aria-label="看三種示範答案">看示範 ↗</button>';
+  }
 
   /* 詞庫膠囊：若 DEMO_BANK 有對應詞條（word:xxx），渲染成可點按鈕，點擊開示範彈窗。 */
   function wordKey(text) {

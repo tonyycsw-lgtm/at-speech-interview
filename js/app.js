@@ -709,7 +709,7 @@
     var start = b.start || 1;
     var items = b.items.map(function (it, i) {
       return '<div class="qa__item"><span class="qa__no">' + (start + i) + '.</span>' +
-        '<div><div class="qa__en">' + esc(it.en) + '</div>' +
+        '<div><div class="qa__en">' + esc(it.en) + qBtn(it.en) + '</div>' +
         '<div class="qa__zh">' + esc(it.zh) + '</div></div></div>';
     }).join('');
     return '<div class="qa">' + items + '</div>';

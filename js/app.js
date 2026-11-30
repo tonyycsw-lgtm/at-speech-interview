@@ -101,17 +101,28 @@
     return '<svg class="' + (cls || 'btn__icon') + '" aria-hidden="true" focusable="false"><use href="#' + id + '"></use></svg>';
   }
 
-  /* 課件音頻僅英語：中文／粵語語音按鈕一律不生成。 */
+  /* 自行錄製的中文／粵語段：只有這些 key 會生成播放鈕，且只播本地 MP3，
+     檔名固定為 audio/<key>.mp3（例：audio/P18_ZH_01.mp3）。 */
+  var LOCAL_KEYS = ['P18_ZH_01', 'P19_ZH_01', 'P20_CANTO_01', 'P21_CANTO_01', 'P21_ZH_01', 'P22_ZH_01', 'P22_ZH_02'];
+
+  function isLocalKey(key) {
+    return LOCAL_KEYS.indexOf(key) !== -1;
+  }
+
+  /* 課件音頻僅英語：中文／粵語語音按鈕一律不生成（自行錄製段除外）。 */
   function isChineseKey(key) {
+    if (isLocalKey(key)) return false;
     return /_ZH_/.test(key) || /^QUIZ_/.test(key) || /_CANTO_/.test(key);
   }
 
   function audioBtn(key, cls) {
     if (!key || isChineseKey(key)) return '';
-    SPEAK_LANG[key] = 'en';
+    var local = isLocalKey(key);
+    SPEAK_LANG[key] = local ? 'zh' : 'en';
+    var hint = local ? '播放朗讀示範（自行錄製）' : '播放本段語音';
     return '<div class="speak-row' + (cls ? ' ' + cls : '') + '">' +
       '<button type="button" class="audio" data-audio="' + esc(key) + '" aria-pressed="false" ' +
-      'aria-label="播放本段語音" title="播放本段語音">' +
+      'aria-label="' + hint + '" title="' + hint + '">' +
       icon('i-play', 'audio__icon') +
       '<span class="audio__tag" style="display:none">TTS</span>' +
       '<span class="audio__bar"><span class="audio__fill"></span></span>' +
@@ -607,6 +618,8 @@
   };
 
   R.soundGroups = function (b) {
+    var key = b.a;
+    if (key) SPEAK_TEXT[key] = '';
     var cards = b.items.map(function (it) {
       var cols = it.cols.map(function (c) {
         return '<div class="sound__col"><span class="sound__k">' + esc(c.k) + '</span>' +
@@ -618,7 +631,7 @@
         (it.note ? '<span class="sound__note">' + esc(it.note) + '</span>' : '') + '</div>' +
         '<div class="sound__cols">' + cols + '</div></div>';
     }).join('');
-    return '<div class="sounds">' + cards + '</div>';
+    return '<div class="sounds">' + (key ? '<div class="card__head">' + audioBtn(key) + '</div>' : '') + cards + '</div>';
   };
 
   R.poem = function (b) {
@@ -1448,6 +1461,7 @@
       var ab = t.closest('.audio');
       if (ab) {
         var key = ab.getAttribute('data-audio');
+        if (isLocalKey(key)) { AudioEngine.playFile(key, ab); return; }
         AudioEngine.toggle(key, SPEAK_TEXT[key] || '', ab, SPEAK_LANG[key]);
         return;
       }
@@ -1608,12 +1622,15 @@
         e.preventDefault();
         var playing = $$('.audio.is-playing')[0];
         if (playing) {
-          AudioEngine.toggle(playing.getAttribute('data-audio'), '', playing, SPEAK_LANG[playing.getAttribute('data-audio')]);
+          var pk = playing.getAttribute('data-audio');
+          if (isLocalKey(pk)) { AudioEngine.playFile(pk, playing); return; }
+          AudioEngine.toggle(pk, '', playing, SPEAK_LANG[pk]);
           return;
         }
         var first = $$('.page.is-active .audio')[0];
         if (first) {
           var fk = first.getAttribute('data-audio');
+          if (isLocalKey(fk)) { AudioEngine.playFile(fk, first); return; }
           AudioEngine.toggle(fk, SPEAK_TEXT[fk] || '', first, SPEAK_LANG[fk]);
         }
         return;

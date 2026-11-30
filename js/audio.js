@@ -60,6 +60,13 @@ var AudioEngine = (function () {
     el.addEventListener('ended', function () { finish(); });
     el.addEventListener('error', function () {
       if (!current || current.mode !== 'file') return;
+      /* 自行錄製的中文／粵語段：缺檔就只提示，不退回中文 TTS */
+      if (current.lang === 'zh' || current.lang === 'zh-hk') {
+        var missKey = current.key, missBtn = current.button;
+        reset();
+        markMissing(missKey, missBtn);
+        return;
+      }
       var lang = current.lang;
       var text = current.text;
       var button = current.button;
@@ -94,6 +101,35 @@ var AudioEngine = (function () {
     } else {
       speakTTS(text, lang, button);
     }
+  }
+
+  /* -------------------------------------------------------- 本地人聲 MP3 */
+  /* 中文／粵語自錄段專用：只播 audio/<key>.mp3，缺檔或解碼失敗不再退回 TTS。 */
+  function playFile(key, button) {
+    if (anyPlaying() && current && current.key === key) { stopAll(); return false; }
+    stopAll();
+    var a = getEl();
+    current = { key: key, lang: 'zh', text: '', button: button, mode: 'file' };
+    markButton(button, true, false);
+    a.src = window.AUDIO_BASE + key + '.mp3';
+    a.currentTime = 0;
+    var p = a.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        if (!current || current.key !== key) return;
+        reset();
+        markMissing(key, button);
+      });
+    }
+    return true;
+  }
+
+  /* 缺檔標記：按鈕變灰、提示正確檔名，方便老師核對錄音有沒有放對位置 */
+  function markMissing(key, button) {
+    if (!button) return;
+    button.classList.add('is-missing');
+    button.title = '尚未加入錄音檔：audio/' + key + '.mp3';
+    button.setAttribute('aria-label', button.title);
   }
 
   /* -------------------------------------------------------- TTS 降級 */
@@ -308,6 +344,7 @@ var AudioEngine = (function () {
   return {
     init: init,
     toggle: toggle,
+    playFile: playFile,
     speakSegments: speakSegments,
     stopAll: stopAll,
     isPlayingKey: isPlayingKey,

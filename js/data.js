@@ -844,7 +844,7 @@ window.PAGES.push({
     { type: 'paused', label: '朗讀示範（紅字為教學建議強調處，可切換）', text: '這是一個/小故事。故事說/某年某月/的某一天，一個閒人/閒來無事，坐在一個角落裏/靜靜地觀望/著/面前一個/普通的蝴蝶蛹。那個蝴蝶蛹/剛剛結束了/封閉的狀態，在蛹的一端/張開了/一個小小的洞。這隻蝴蝶/掙扎了數小時，似乎就是為了/讓身體穿出/蛹上那個小小的洞。然而，一切/都是徒勞。蝴蝶沒有能夠/破蛹而出。蛹裏的蝴蝶/安靜下來，好像牠已經/用盡了/所有的力氣，無法再做/任何的努力了。', emphasis: ['小故事','某年某月','某一天','閒來無事','靜靜地','小小的洞','掙扎','徒勞','破蛹而出','所有的力氣'] },
 
     { type: 'h2', en: '正粵音', zh: '粵語正音對照' },
-    { type: 'soundGroups', items: [
+    { type: 'soundGroups', a: 'P20_CANTO_01', items: [
       { no: 'I.', title: '唔', note: '合口（M） vs 不合口（N）', cols: [
         { k: '合口（M）', v: '唔' },
         { k: '不合口（N）', v: '吳、吾、五、午、梧、蜈' }
@@ -880,7 +880,7 @@ window.PAGES.push({
   id: 'P21', num: '21', chapter: 'c6',
   en: 'Reciting Skills (Continued)', zh: '朗讀技巧（續）', kicker: 'Chapter 6 · P.21',
   blocks: [
-    { type: 'soundGroups', items: [
+    { type: 'soundGroups', a: 'P21_CANTO_01', items: [
       { no: 'VII.', title: 'K 音 vs H 音', note: '', cols: [
         { k: 'K 音', v: '佢' }, { k: 'H 音', v: '去' }
       ]},
@@ -920,12 +920,12 @@ window.PAGES.push({
   en: 'Reciting Skills (Continued)', zh: '朗讀技巧（續）', kicker: 'Chapter 6 · P.22',
   blocks: [
     { type: 'h3', text: '語氣停頓' },
-    { type: 'passage', tone: 'quote', paragraphs: [
+    { type: 'passage', tone: 'quote', a: 'P22_ZH_01', paragraphs: [
       '敬重權威由家庭開始，這是每個孩童一定要學懂的關鍵一課。它決定你在學校、工作和在人際方面的發展。一個在成長階段常說「沒有人教我要做甚麼」的孩子，他出來社會工作必定遇到很多困難，好難有一份工做得長。'
     ]},
 
     { type: 'h3', text: '感情停連' },
-    { type: 'passage', title: '環境保護', tone: 'quote', a: 'P22_ZH_01', paragraphs: [
+    { type: 'passage', title: '環境保護', tone: 'quote', a: 'P22_ZH_02', paragraphs: [
       '地球正在發燒。冰川融化、海水上升、森林消失，這些都不是電影情節，而是真實發生的事。科學家警告，再不行動，北極熊將在五十年內絕種。我們還能裝作看不見嗎？'
     ]},
 

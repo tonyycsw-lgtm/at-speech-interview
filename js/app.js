@@ -146,7 +146,7 @@
     cands.forEach(function (el) {
       if (el.querySelector('.say')) return;
       if (el.classList.contains('zh')) return;
-      if (el.closest('.quiz, .timer, .draw, .toc, .pledge, .note, .paused, .passage__note, .callout, .modal, .speak-row, .page__head, .qinfo__sec--hint, .daycard')) return;
+      if (el.closest('.quiz, .timer, .draw, .toc, .pledge, .note, .paused, .passage__note, .gloss, .callout, .modal, .speak-row, .page__head, .qinfo__sec--hint, .daycard')) return;
       if (el.tagName === 'LI' && (el.closest('.qinfo__panel') || el.querySelector('.qinfo'))) return;
       var host = el.closest('.card, .example, .passage, .poem, .step');
       if (host && $('.audio', host)) {
@@ -586,7 +586,15 @@
     var indent = b.tone === 'quote' ? ' passage__body--noindent' : '';
     var body = (b.paragraphs || []).map(function (p, i) {
       var z = Array.isArray(b.zh) ? b.zh[i] : (i === 0 ? b.zh : '');
-      return '<p>' + rich(p) + '</p>' + zhLine(z);
+      var g = Array.isArray(b.gloss) ? b.gloss[i] : null;
+      var gloss = '';
+      if (g) {
+        gloss = '<div class="gloss">' +
+          (g.exp ? '<div class="gloss__row"><span class="gloss__tag">解說</span><span class="gloss__txt">' + rich(g.exp) + '</span></div>' : '') +
+          (g.re ? '<div class="gloss__row gloss__row--re"><span class="gloss__tag">換句話說</span><span class="gloss__txt">' + rich(g.re) + '</span></div>' : '') +
+          '</div>';
+      }
+      return '<p>' + rich(p) + '</p>' + zhLine(z) + gloss;
     }).join('');
     return '<div class="' + cls + '">' +
       '<div class="card__head">' +

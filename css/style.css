@@ -600,6 +600,23 @@ body.is-immersive .page__head { margin-bottom: 10px; padding-bottom: 8px; }
 .passage__source { margin-top: 12px; text-align: right; font-size: var(--fs-small); color: var(--c-muted); }
 .passage__note { margin-top: 12px; font-size: var(--fs-small); color: var(--c-muted); border-top: 1px dashed #E2E8F0; padding-top: 10px; }
 
+/* 逐段解說 */
+.gloss {
+  margin: -4px 0 16px; padding: 8px 12px 8px 14px;
+  border-left: 3px solid #BFDBFE; background: #F8FAFF;
+  border-radius: 0 8px 8px 0;
+  font-size: var(--fs-small); line-height: 1.7; color: #334155;
+  text-indent: 0;
+}
+.gloss__row { display: flex; gap: 8px; align-items: flex-start; }
+.gloss__row + .gloss__row { margin-top: 4px; padding-top: 4px; border-top: 1px dashed #E2E8F0; }
+.gloss__tag {
+  flex: none; min-width: 4.5em; font-weight: 700; color: #1D4ED8;
+}
+.gloss__row--re .gloss__tag { color: #047857; }
+.gloss__row--re .gloss__txt { color: #0F172A; }
+.gloss__txt { flex: 1 1 auto; }
+
 /* 齊讀／朗讀用大字 */
 .readText {
   font-size: clamp(20px, 1.1vw + 14px, 27px);

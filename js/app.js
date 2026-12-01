@@ -103,7 +103,7 @@
 
   /* 自行錄製的中文／粵語段：只有這些 key 會生成播放鈕，且只播本地 MP3，
      檔名固定為 audio/<key>.mp3（例：audio/P18_ZH_01.mp3）。 */
-  var LOCAL_KEYS = ['P18_ZH_01', 'P19_ZH_01', 'P20_CANTO_01', 'P21_CANTO_01', 'P21_ZH_01', 'P22_ZH_01', 'P22_ZH_02'];
+  var LOCAL_KEYS = ['P18_ZH_01', 'P19_ZH_01', 'P20_CANTO_01', 'P21_CANTO_01', 'P21_ZH_01', 'P22_ZH_01', 'P22_ZH_02', 'P22_EN_02', 'P22_EN_03'];
 
   function isLocalKey(key) {
     return LOCAL_KEYS.indexOf(key) !== -1;
@@ -115,14 +115,16 @@
     return /_ZH_/.test(key) || /^QUIZ_/.test(key) || /_CANTO_/.test(key);
   }
 
-  function audioBtn(key, cls) {
+  function audioBtn(key, cls, label) {
     if (!key || isChineseKey(key)) return '';
     var local = isLocalKey(key);
     SPEAK_LANG[key] = local ? 'zh' : 'en';
-    var hint = local ? '播放朗讀示範（自行錄製）' : '播放本段語音';
+    var hint = label ? '播放示範：' + label : (local ? '播放朗讀示範（自行錄製）' : '播放本段語音');
     return '<div class="speak-row' + (cls ? ' ' + cls : '') + '">' +
-      '<button type="button" class="audio" data-audio="' + esc(key) + '" aria-pressed="false" ' +
+      '<button type="button" class="audio' + (label ? ' audio--voice' : '') + '" data-audio="' + esc(key) + '" aria-pressed="false" ' +
+      (label ? 'data-voice="' + esc(label) + '" ' : '') +
       'aria-label="' + hint + '" title="' + hint + '">' +
+      (label ? '<span class="audio__label">' + esc(label) + '</span>' : '') +
       icon('i-play', 'audio__icon') +
       '<span class="audio__tag" style="display:none">TTS</span>' +
       '<span class="audio__bar"><span class="audio__fill"></span></span>' +
@@ -662,8 +664,14 @@
   R.poem = function (b) {
     var key = b.a;
     if (key) SPEAK_TEXT[key] = englishOnly([b.title].concat(b.lines).join(' '));
+    var voices = '';
+    if (key) {
+      voices = audioBtn(key, '', b.voiceLabel || '') +
+        (Array.isArray(b.alts) ? b.alts.map(function (v) { return audioBtn(v.key, '', v.label); }).join('') : '');
+      voices = '<div class="poem__voices">' + voices + '</div>';
+    }
     return '<div class="poem">' +
-      '<div class="card__head"><h4 class="poem__title">' + esc(b.title) + '</h4>' + (key ? audioBtn(key) : '') + '</div>' +
+      '<div class="card__head"><h4 class="poem__title">' + esc(b.title) + '</h4>' + voices + '</div>' +
       '<p class="poem__lines">' + b.lines.map(function (l) { return esc(l); }).join('<br>') + '</p>' +
       (b.credit ? '<div class="poem__credit">' + esc(b.credit) + '</div>' : '') +
       '</div>';

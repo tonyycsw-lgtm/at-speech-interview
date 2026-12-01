@@ -271,7 +271,7 @@ var AudioEngine = (function () {
     button.title = hint;
     button.setAttribute('aria-label', hint);
     var label = button.querySelector('.audio__label');
-    if (label) label.textContent = hint;
+    if (label) label.textContent = button.getAttribute('data-voice') || hint;
     var tag = button.querySelector('.audio__tag');
     if (tag) tag.style.display = (playing && isTTS) ? '' : 'none';
     var iconUse = button.querySelector('.audio__icon use');

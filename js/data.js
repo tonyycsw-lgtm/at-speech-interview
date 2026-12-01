@@ -955,7 +955,10 @@ window.PAGES.push({
       'My mum says I\u0027m a super-special wonderful terrific little guy.',
       'My mum just had another baby.',
       'Why?'
-    ], credit: '— Judith Viorst', a: 'P22_EN_01' },
+    ], credit: '— Judith Viorst', a: 'P22_EN_01', voiceLabel: 'Sonia', alts: [
+      { key: 'P22_EN_02', label: 'Female Actor' },
+      { key: 'P22_EN_03', label: 'Graceful Lady' }
+    ] },
     { type: 'callout', tone: 'tip', title: '朗讀提示', html: '<strong>Poem 1：</strong>前五行以溫暖、愉悅的語氣朗讀，表達母親的愛與讚美。最後兩行語速放慢，「Why?」要讀出困惑、不解的情感。' }
   ]
 });
